@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'), t=require('./calculators.js');
+assert.deepEqual(t.pixels(10,8,'in',300),{width:3000,height:2400});
+assert.deepEqual(t.pixels(25.4,12.7,'cm',300),{width:3000,height:1500});
+assert.deepEqual(t.paper('A4'),[210,297]);
+assert.equal(t.badges(79,32,30,25).total,2528);
+assert.equal(t.badges(80,32,30,25).total,2400);
+assert.equal(t.badges(100,32,30,25).total,2500);
+assert.deepEqual(t.cost(100,10,5,5,200,20),{units:105,cost:1775,suggested:2130});
+assert.deepEqual(t.quote(100,25,10,100,18),{subtotal:2500,discount:250,tax:423,total:2773});
+assert.throws(()=>t.badges(1.5,32,30,25));assert.throws(()=>t.quote(1,1,101,0,0));assert.throws(()=>t.pixels(0,2,'mm',300));
+console.log('All calculator tests passed.');
